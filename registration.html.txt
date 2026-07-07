@@ -1,57 +1,187 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coffee Day Registration</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee Day Registration</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+    url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=80');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:420px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+h1{
+    text-align:center;
+    color:#6F4E37;
+    margin-bottom:5px;
+}
+
+p{
+    text-align:center;
+    color:#666;
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-top:12px;
+    font-weight:bold;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:15px;
+}
+
+input:focus,select:focus{
+    outline:none;
+    border:2px solid #6F4E37;
+}
+
+.gender{
+    display:flex;
+    justify-content:space-between;
+    margin-top:10px;
+}
+
+.gender label{
+    font-weight:normal;
+}
+
+button{
+    width:100%;
+    margin-top:25px;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#6F4E37;
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#4B2E1F;
+}
+
+.footer{
+    text-align:center;
+    margin-top:15px;
+    font-size:14px;
+}
+
+.footer a{
+    text-decoration:none;
+    color:#6F4E37;
+    font-weight:bold;
+}
+
+@media(max-width:500px){
+    .container{
+        width:90%;
+    }
+}
+</style>
+
 </head>
 <body>
 
 <div class="container">
-    <div class="form-box">
-        <h1>☕ Coffee Day</h1>
-        <p>Create Your Coffee Account</p>
 
-        <form>
+<h1>☕ Coffee Day</h1>
+<p>Create Your Coffee Account</p>
 
-            <label>Full Name</label>
-            <input type="text" placeholder="Enter your full name" required>
+<form onsubmit="return validateForm()">
 
-            <label>Email</label>
-            <input type="email" placeholder="Enter your email" required>
+<label>Full Name</label>
+<input type="text" id="name" placeholder="Enter your full name" required>
 
-            <label>Phone Number</label>
-            <input type="tel" placeholder="Enter your phone number" required>
+<label>Email</label>
+<input type="email" id="email" placeholder="Enter your email" required>
 
-            <label>Password</label>
-            <input type="password" placeholder="Create password" required>
+<label>Phone Number</label>
+<input type="tel" id="phone" placeholder="Enter your phone number" pattern="[0-9]{10}" required>
 
-            <label>Confirm Password</label>
-            <input type="password" placeholder="Confirm password" required>
+<label>Password</label>
+<input type="password" id="password" placeholder="Enter password" required>
 
-            <label>Gender</label>
-            <div class="gender">
-                <label><input type="radio" name="gender"> Male</label>
-                <label><input type="radio" name="gender"> Female</label>
-                <label><input type="radio" name="gender"> Other</label>
-            </div>
+<label>Confirm Password</label>
+<input type="password" id="confirmPassword" placeholder="Confirm password" required>
 
-            <label>Favorite Coffee</label>
-            <select>
-                <option>Espresso</option>
-                <option>Cappuccino</option>
-                <option>Latte</option>
-                <option>Mocha</option>
-                <option>Cold Coffee</option>
-            </select>
+<label>Gender</label>
 
-            <button type="submit">Register</button>
-
-        </form>
-
-    </div>
+<div class="gender">
+<label><input type="radio" name="gender" required> Male</label>
+<label><input type="radio" name="gender"> Female</label>
+<label><input type="radio" name="gender"> Other</label>
 </div>
+
+<label>Favorite Coffee</label>
+
+<select required>
+<option value="">Select Coffee</option>
+<option>Espresso</option>
+<option>Cappuccino</option>
+<option>Latte</option>
+<option>Mocha</option>
+<option>Cold Coffee</option>
+<option>Americano</option>
+</select>
+
+<button type="submit">Register</button>
+
+<div class="footer">
+Already have an account?
+<a href="#">Login</a>
+</div>
+
+</form>
+
+</div>
+
+<script>
+function validateForm(){
+
+let password=document.getElementById("password").value;
+let confirm=document.getElementById("confirmPassword").value;
+
+if(password!==confirm){
+alert("Passwords do not match!");
+return false;
+}
+
+alert("Registration Successful! ☕");
+return true;
+
+}
+</script>
 
 </body>
 </html>
